@@ -1,221 +1,275 @@
 <!doctype html>
-<html lang="en" data-bs-theme="dark">
-  <head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Synaxis — The Coptic Liturgical Library</title>
+  <meta name="description" content="Every Coptic liturgical book in one beautiful library. Thoughtfully structured, faithfully sourced, and made for presenting — on iPhone, iPad and Mac.">
+  <meta property="og:title" content="Synaxis — The Coptic Liturgical Library">
+  <meta property="og:description" content="Every Coptic liturgical book in one beautiful library, made for presenting.">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="generator" content="Hugo 0.122.0">
-    <title>Synaxis</title>
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
-    <link rel="icon" type="image/x-icon" href="logo.png">
-
-<link href="assets/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-      .bd-placeholder-img {
-        font-size: 1.125rem;
-        text-anchor: middle;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        user-select: none;
-      }
-
-      @media (min-width: 768px) {
-        .bd-placeholder-img-lg {
-          font-size: 3.5rem;
-        }
-      }
-
-      .b-example-divider {
-        width: 100%;
-        height: 3rem;
-        background-color: rgba(0, 0, 0, .1);
-        border: solid rgba(0, 0, 0, .15);
-        border-width: 1px 0;
-        box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
-      }
-
-      .b-example-vr {
-        flex-shrink: 0;
-        width: 1.5rem;
-        height: 100vh;
-      }
-
-      .bi {
-        vertical-align: -.125em;
-        fill: currentColor;
-      }
-
-      .nav-scroller {
-        position: relative;
-        z-index: 2;
-        height: 2.75rem;
-        overflow-y: hidden;
-      }
-
-      .nav-scroller .nav {
-        display: flex;
-        flex-wrap: nowrap;
-        padding-bottom: 1rem;
-        margin-top: -1px;
-        overflow-x: auto;
-        text-align: center;
-        white-space: nowrap;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .btn-bd-primary {
-        --bd-violet-bg: #712cf9;
-        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
-
-        --bs-btn-font-weight: 600;
-        --bs-btn-color: var(--bs-white);
-        --bs-btn-bg: var(--bd-violet-bg);
-        --bs-btn-border-color: var(--bd-violet-bg);
-        --bs-btn-hover-color: var(--bs-white);
-        --bs-btn-hover-bg: #6528e0;
-        --bs-btn-hover-border-color: #6528e0;
-        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
-        --bs-btn-active-color: var(--bs-btn-hover-color);
-        --bs-btn-active-bg: #5a23c8;
-        --bs-btn-active-border-color: #5a23c8;
-      }
-
-      .bd-mode-toggle {
-        z-index: 1500;
-      }
-
-      .bd-mode-toggle .dropdown-menu .active .bi {
-        display: block !important;
-      }
-    </style>
-
-    
-    <!-- Custom styles for this template -->
-    <link href="heroes.css" rel="stylesheet">
-  </head>
-  <body>
-    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
-      <symbol id="check2" viewBox="0 0 16 16">
-        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
-      </symbol>
-      <symbol id="circle-half" viewBox="0 0 16 16">
-        <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/>
-      </symbol>
-      <symbol id="moon-stars-fill" viewBox="0 0 16 16">
-        <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
-        <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"/>
-      </symbol>
-      <symbol id="sun-fill" viewBox="0 0 16 16">
-        <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
-      </symbol>
-    </svg>
-    
-<main>
-  <h1 class="visually-hidden">Synaxis</h1>
-
-  <div class="px-4 py-5 my-5 text-center">
-    <img class="d-block mx-auto mb-4" src="logo.png" alt="" width="150" height="150">
-    <h1 class="display-5 fw-bold text-body-emphasis">Synaxis</h1>
-    <div class="col-lg-6 mx-auto">
-      <p class="lead mb-4">
-        Coptic liturgical books all in one place. Specifically designed for presenting slides for your congregation to follow along.
-      </p>
-      <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
-        <a type="button" href="https://apps.apple.com/us/app/synaxis/id6523419257?platform=iphone" class="btn btn-primary btn-lg px-4 gap-3">Get on the App Store</a>        
-      </div>
+  <!-- Store bar -->
+  <div class="store-bar">
+    <div class="wrap">
+      <a class="store-btn" href="https://apps.apple.com/us/app/synaxis/id6523419257?platform=iphone">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.182.008C11.148-.03 9.923.023 8.857 1.18c-1.066 1.156-.902 2.482-.878 2.516.024.034 1.52.087 2.475-1.258.955-1.345.762-2.391.728-2.43Zm3.314 11.733c-.048-.096-2.325-1.234-2.113-3.422.212-2.189 1.675-2.789 1.698-2.854.023-.065-.597-.79-1.254-1.157a3.692 3.692 0 0 0-1.563-.434c-.108-.003-.483-.095-1.254.116-.508.139-1.653.589-1.968.607-.316.018-1.256-.522-2.267-.665-.647-.125-1.333.131-1.824.328-.49.196-1.422.754-2.074 2.237-.652 1.482-.311 3.83-.067 4.56.244.729.625 1.924 1.273 2.796.576.984 1.34 1.667 1.659 1.899.319.232 1.219.386 1.843.067.502-.308 1.408-.485 1.766-.472.357.013 1.061.154 1.782.539.571.197 1.111.115 1.652-.105.541-.221 1.324-1.059 2.238-2.758.347-.79.505-1.217.473-1.282Z"/></svg>
+        iPhone &amp; iPad
+      </a>
+      <a class="store-btn" href="https://apps.apple.com/us/app/synaxis/id6523419257?platform=mac">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.182.008C11.148-.03 9.923.023 8.857 1.18c-1.066 1.156-.902 2.482-.878 2.516.024.034 1.52.087 2.475-1.258.955-1.345.762-2.391.728-2.43Zm3.314 11.733c-.048-.096-2.325-1.234-2.113-3.422.212-2.189 1.675-2.789 1.698-2.854.023-.065-.597-.79-1.254-1.157a3.692 3.692 0 0 0-1.563-.434c-.108-.003-.483-.095-1.254.116-.508.139-1.653.589-1.968.607-.316.018-1.256-.522-2.267-.665-.647-.125-1.333.131-1.824.328-.49.196-1.422.754-2.074 2.237-.652 1.482-.311 3.83-.067 4.56.244.729.625 1.924 1.273 2.796.576.984 1.34 1.667 1.659 1.899.319.232 1.219.386 1.843.067.502-.308 1.408-.485 1.766-.472.357.013 1.061.154 1.782.539.571.197 1.111.115 1.652-.105.541-.221 1.324-1.059 2.238-2.758.347-.79.505-1.217.473-1.282Z"/></svg>
+        Mac
+      </a>
+      <span class="store-btn soon" title="Coming soon">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96 2.694-1.586Zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055l7.294-4.295ZM1 13.396V2.603L6.846 8 1 13.396ZM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27Z"/></svg>
+        Android <span class="badge">soon</span>
+      </span>
+      <span class="store-btn web" title="Coming soon">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm7.5-6.923c-.67.204-1.335.82-1.887 1.855A7.97 7.97 0 0 0 5.145 4H7.5V1.077ZM4.09 4a9.267 9.267 0 0 1 .64-1.539 6.7 6.7 0 0 1 .597-.933A7.025 7.025 0 0 0 2.255 4H4.09Zm-.582 3.5c.03-.877.138-1.718.312-2.5H1.674a6.958 6.958 0 0 0-.656 2.5h2.49ZM4.847 5a12.5 12.5 0 0 0-.338 2.5H7.5V5H4.847ZM8.5 5v2.5h2.99a12.495 12.495 0 0 0-.337-2.5H8.5ZM4.51 8.5a12.5 12.5 0 0 0 .337 2.5H7.5V8.5H4.51Zm3.99 0V11h2.653c.187-.765.306-1.608.338-2.5H8.5ZM5.145 12c.138.386.295.744.468 1.068.552 1.035 1.218 1.65 1.887 1.855V12H5.145Zm.182 2.472a6.696 6.696 0 0 1-.597-.933A9.268 9.268 0 0 1 4.09 12H2.255a7.024 7.024 0 0 0 3.072 2.472ZM3.82 11a13.652 13.652 0 0 1-.312-2.5h-2.49c.062.89.291 1.733.656 2.5H3.82Zm6.853 3.472A7.024 7.024 0 0 0 13.745 12H11.91a9.27 9.27 0 0 1-.64 1.539 6.688 6.688 0 0 1-.597.933ZM8.5 12v2.923c.67-.204 1.335-.82 1.887-1.855.173-.324.33-.682.468-1.068H8.5Zm3.68-1h2.146c.365-.767.594-1.61.656-2.5h-2.49a13.65 13.65 0 0 1-.312 2.5Zm2.802-3.5a6.959 6.959 0 0 0-.656-2.5H12.18c.174.782.282 1.623.312 2.5h2.49ZM11.27 2.461c.247.464.462.98.64 1.539h1.835a7.024 7.024 0 0 0-3.072-2.472c.218.284.418.598.597.933ZM10.855 4a7.966 7.966 0 0 0-.468-1.068C9.835 1.897 9.17 1.282 8.5 1.077V4h2.355Z"/></svg>
+        Web app <span class="badge">soon</span>
+      </span>
     </div>
   </div>
 
-  <div class="b-example-divider"></div>
-
-  <div class="px-4 pt-5 my-5 text-center border-bottom">
-    <h1 class="display-4 fw-bold text-body-emphasis">Presenter view</h1>
-    <div class="col-lg-8 mx-auto">
-      <p class="lead mb-4">Synaxis does not simply mirror your screen, but offers a dedicated presenter view so that you can navigate, and accommodate every service to your own parish without distracting viewers. This also means that you will never get black borders on TV, regardless which device you are using to present.</p>
-    </div>
-    <div class="overflow-hidden" style="max-height: 30vh;">
-      <div class="container px-5">
-        <img src="presenter-view.png" class="img-fluid border rounded-3 shadow-lg mb-4" alt="Presenter view" width="700" height="500" loading="lazy">
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="Synaxis logo">
+        <span>Synaxis</span>
+      </a>
+      <div class="nav-links">
+        <a href="#heritage">Heritage</a>
+        <a href="#features">Features</a>
+        <a href="#presenting">Presenting</a>
+        <a href="#languages">Languages</a>
+        <a href="contact.html">Contact</a>
       </div>
     </div>
-  </div>
+  </nav>
 
-  <div class="b-example-divider"></div>
-
-  <div class="container col-xxl-8 px-4 py-5">
-    <div class="row flex-lg-row-reverse align-items-center g-5 py-5">
-      <div class="col-10 col-sm-8 col-lg-6">
-        <img src="liturgical-diversity.png" class="d-block mx-lg-auto img-fluid" alt="Bootstrap Themes" width="700" height="500" loading="lazy">
+  <!-- Hero -->
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Every Coptic liturgical book.<br>One <em>beautiful</em> library.</h1>
+        <p class="lede">Synaxis gathers the services of the Coptic Orthodox Church into a single app — thoughtfully structured, faithfully sourced, and made for presenting to your congregation.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://apps.apple.com/us/app/synaxis/id6523419257">Download on the App&nbsp;Store</a>
+          <a class="btn-ghost" href="#features">Explore the app</a>
+        </div>
       </div>
-      <div class="col-lg-6">
-        <h1 class="display-5 fw-bold text-body-emphasis lh-1 mb-3">Effortlessly tailor content to your congregation</h1>
-        <p class="lead">Liturgical diversity has always been a part of the Coptic ethos. With the appearance of the printing press, this was not always easy to achieve. In the digital world, all variable prayers and hymns are now at your fingertips. Synaxis will always pick a reasonable default for the time and season, while still giving you full control.</p>
-      </div>
-    </div>
-  </div>
-  <div class="b-example-divider"></div>
-
-  <div class="bg-dark text-secondary px-4 py-5 text-center">
-    <div class="py-5">
-      <h1 class="display-5 fw-bold text-white">Built for all the languages of the world</h1>
-      <div class="col-lg-8 mx-auto">
-        <p class="fs-3">Synaxis was built with all Coptic diasporas in mind. It is easy to add support for any language in all Coptic services. Get in touch with the team if you want your language added.</p>
+      <div class="hero-shot reveal">
+        <img src="img/web/home.jpg" alt="The Synaxis home screen: illustrated covers for Agpia, Psalmody, Incense, Eucharist, Pascha, and more" width="1100" height="1675">
       </div>
     </div>
-  </div>
+  </header>
 
-  <div class="b-example-divider mb-0"></div>
-
-  <div class="container col-xl-10 col-xxl-8 px-4 py-5">
-    <div class="row align-items-center g-lg-5 py-5">
-      <div class="col-lg-7 text-center text-lg-start">
-        <h1 class="display-4 fw-bold lh-1 text-body-emphasis mb-3">Contact us</h1>
-        <p class="col-lg-10 fs-4">
-          Contact us for any feature requests or to request new content.
-        </p>
+  <!-- Heritage band -->
+  <section class="band" id="heritage">
+    <div class="wrap">
+      <div class="section-intro reveal">
+        <p class="kicker">Heritage</p>
+        <h2>Step into the splendour of Coptic manuscripts</h2>
+        <p>Our tradition is rich and beautiful — and Synaxis is not a wall of text. Fonts, spacing, colour, even the ornaments are drawn from the manuscripts themselves, so every page is not merely functional but beautiful.</p>
       </div>
-      <div class="col-md-10 mx-auto col-lg-5">
-        <form class="p-4 p-md-5 border rounded-3 bg-body-tertiary" action="https://formspree.io/f/xkgwnnql" method="POST">
-          <div class="form-floating mb-3">
-            <input type="email" class="form-control" id="email" name="email">
-            <label for="email">Email address</label>
+      <div class="manuscript-pair">
+        <figure class="reveal">
+          <div class="shot"><img src="img/web/header_source.jpeg" alt="A mediaeval Coptic manuscript opening with an interlaced headpiece ornament" loading="lazy"></div>
+          <figcaption class="caption">A Coptic psalter — Copte 69, Bibliothèque nationale de France</figcaption>
+        </figure>
+        <figure class="reveal">
+          <div class="shot"><img src="img/web/header.jpg" alt="The same interlaced headpiece rendered in Synaxis above the Call to Worship" loading="lazy"></div>
+          <figcaption class="caption">The same splendour, alive on your screen</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="wrap">
+
+      <div class="feature">
+        <div class="feature-media reveal">
+          <div class="shot crop from-right"><img src="img/web/crowning_sidebar.png" alt="The Crowning service outline: sections nested within sections" loading="lazy"></div>
+        </div>
+        <div class="feature-copy reveal">
+          <p class="kicker">Structure</p>
+          <h2>Services laid out with intent</h2>
+          <p>Great care went into how every service is structured. Sections nest within sections to paint a coherent picture of the rite — and to make navigation effortless. Here, the Crowning service, three levels deep.</p>
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <div class="feature-media reveal">
+          <div class="shot crop from-top"><img src="img/web/recon.png" alt="The Reconciliation Prayer with a picker listing its many variants" loading="lazy"></div>
+        </div>
+        <div class="feature-copy reveal">
+          <p class="kicker">Variants</p>
+          <h2>One rite, many voices</h2>
+          <p>Synaxis understands the Coptic rite, where many prayers and hymns are variable. Pickers let you move between variants in a tap — like the nine forms of the Reconciliation Prayer.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-media reveal">
+          <div class="duo">
+            <div class="shot"><img src="img/web/eucharist_canon.png" alt="The concluding canon of the Eucharist with its variant picker" loading="lazy"></div>
+            <div class="shot"><img src="img/web/vespers_canon.png" alt="The evening concluding canon, Our Evening Prayers" loading="lazy"></div>
           </div>
-          <div class="mb-3">
-            <label for="message" class="form-label">Your message:</label>
-            <textarea class="form-control" id="message" name="message" rows="3"></textarea>
-          </div>
-          <button class="w-100 btn btn-lg btn-primary" type="submit">Send</button>
-        </form>
+        </div>
+        <div class="feature-copy reveal">
+          <p class="kicker">Depth</p>
+          <h2>A tradition preserved in full</h2>
+          <p>Synaxis does not limit itself to the well-known. The Coptic liturgical tradition is diverse and incredibly rich — and its lesser-known hymns, prayers and practices are preserved here, ready whenever you wish to pray them.</p>
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <div class="feature-media reveal">
+          <div class="shot crop from-right"><img src="img/web/bible_sidebar.png" alt="The Bible browser: Old Testament, Deuterocanonical books and New Testament" loading="lazy"></div>
+        </div>
+        <div class="feature-copy reveal">
+          <p class="kicker">Scripture</p>
+          <h2>The Bible, done right</h2>
+          <p>The full canon — Old Testament, Deuterocanon and New Testament — with multiple translations to choose from, read side by side.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-media reveal">
+          <div class="shot crop from-center"><img src="img/web/calendar.jpg" alt="Upcoming fasts and feasts beside a monthly calendar" loading="lazy"></div>
+        </div>
+        <div class="feature-copy reveal">
+          <p class="kicker">Calendar</p>
+          <h2>Feasts and fasts, at a glance</h2>
+          <p>See what is coming in the liturgical year, and move freely between the Gregorian and Coptic calendars.</p>
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <div class="feature-media reveal">
+          <div class="shot crop from-top"><img src="img/web/footnotes.jpg" alt="A footnote explaining the history of the hymn Tenen" loading="lazy"></div>
+        </div>
+        <div class="feature-copy reveal">
+          <p class="kicker">Scholarship</p>
+          <h2>Understand what you pray</h2>
+          <p>Many sections carry footnotes on their history, development and meaning — drawing on scholarly books and journal articles, for a deeper understanding of our heritage.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Presenter band -->
+  <section class="band" id="presenting">
+    <div class="wrap">
+      <div class="section-intro reveal">
+        <p class="kicker">Presenting</p>
+        <h2>You direct. They follow.</h2>
+        <p>Synaxis comes with a dedicated presenter view, so you keep full control while the presentation stays distraction-free for your congregation.</p>
+      </div>
+      <div class="presenter-wide reveal">
+        <div class="shot"><img src="img/web/presentation.png" alt="The distraction-free presentation view: English, Coptic and Arabic side by side" loading="lazy"></div>
+        <p class="caption">What your congregation sees — nothing but the prayer</p>
+      </div>
+      <div class="presenter-detail">
+        <div class="feature-media reveal">
+          <div class="shot"><img src="img/web/presenter.png" alt="The presenter view showing the current and upcoming sections" loading="lazy"></div>
+        </div>
+        <div class="feature-copy reveal">
+          <h2>Full control, out of sight</h2>
+          <p>The presenter view shows what is current and what comes next. Navigate with a Bluetooth remote, customise sections on the go, and control exactly what appears on screen.</p>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="b-example-divider"></div>
-
-
-
-<footer class="bg-dark text-white py-1 my-3">
-  <div class="container h-100">
-    <div class="row d-flex align-items-center justify-content-between py-1">
-      <div class="col-auto">
-        <a href="privacy.html" class="text-white">Privacy Policy</a>
+  <!-- Languages -->
+  <section id="languages">
+    <div class="wrap">
+      <div class="section-intro reveal">
+        <p class="kicker">Languages</p>
+        <h2>Built for every Coptic congregation</h2>
+        <p>Synaxis was made for Coptic communities around the world, with every service available in multiple languages.</p>
       </div>
-      <div class="col-auto">
-        Synaxis
+      <div class="lang-table-holder reveal">
+        <table class="lang">
+          <thead>
+            <tr><th>Service</th><th>Languages</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Agpia</td><td>English (US &amp; AU), Coptic, Arabic, French, Dutch</td></tr>
+            <tr><td>Psalmody</td><td>English (US &amp; AU), Coptic, Arabic, French</td></tr>
+            <tr><td>Raising of Incense</td><td>English (US &amp; AU), Coptic, Arabic</td></tr>
+            <tr><td>Eucharist</td><td>English (US &amp; AU), Coptic, Arabic, Polish</td></tr>
+            <tr><td>Holy Pascha</td><td>English, Coptic, Arabic</td></tr>
+            <tr><td>Blessing of the Basin</td><td>English (US &amp; AU), Coptic, Arabic</td></tr>
+            <tr><td>Kneeling</td><td>English, Coptic, Arabic</td></tr>
+            <tr><td>Unction of the Sick</td><td>English, Coptic, Arabic</td></tr>
+            <tr><td>Baptism</td><td>English (US &amp; AU), Coptic, Arabic</td></tr>
+            <tr><td>Matrimony</td><td>English, Coptic, Arabic</td></tr>
+            <tr><td>Funeral</td><td>English, Coptic, Arabic</td></tr>
+            <tr><td>Antiphonarion</td><td>English, Coptic, Arabic, French</td></tr>
+            <tr><td>Bible</td><td>English, Arabic, Coptic, Greek — in multiple translations</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="col-auto d-flex">
-          <a href="extension_synaxarion.html" class="text-white me-3">Synaxarion</a>
-          <a href="extension_hymns.html" class="text-white me-3">Common Hymns</a>
+      <p class="lang-note reveal">A platform already exists to integrate content in any language. If you would like yours added, <a href="contact.html">contact us</a> — we would love to hear from you.</p>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="closing band">
+    <div class="wrap reveal">
+      <div class="ornament" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="7" y="7" width="10" height="10" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <h2 style="margin-top:28px;">Begin praying with Synaxis</h2>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://apps.apple.com/us/app/synaxis/id6523419257">Download on the App&nbsp;Store</a>
+        <a class="btn-ghost" href="contact.html">Get in touch</a>
       </div>
     </div>
-  </div>
-</footer>
+  </section>
 
-</main>
-<script src="assets/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <img src="logo.png" alt="">
+          <span>Synaxis</span>
+        </div>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <p class="footer-labs">Labs&ensp;·&ensp;<a href="extension_synaxarion.html">Synaxarion</a>&ensp;·&ensp;<a href="extension_hymns.html">Common Hymns</a></p>
+    </div>
+  </footer>
 
-    </body>
+  <script>
+    (function () {
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
 </html>

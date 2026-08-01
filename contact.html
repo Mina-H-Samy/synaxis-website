@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Synaxis</title>
+  <meta name="description" content="Get in touch with the Synaxis team — feature requests, new content, or adding your language.">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="Synaxis logo">
+        <span>Synaxis</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html#heritage">Heritage</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#presenting">Presenting</a>
+        <a href="index.html#languages">Languages</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="contact-page">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-copy">
+          <p class="kicker">Contact</p>
+          <h2>We would love to hear from you</h2>
+          <p>Write to us about anything — we read every message. In particular:</p>
+          <ul>
+            <li>Requesting a feature, or reporting something that isn't right</li>
+            <li>Requesting new content — a hymn, a prayer, a practice you miss</li>
+            <li>Adding your language: Synaxis was built for all Coptic congregations around the world, and the platform is ready to integrate content in any language</li>
+          </ul>
+        </div>
+        <form class="contact-form" action="https://formspree.io/f/xkgwnnql" method="POST">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+          <label for="message">Your message</label>
+          <textarea id="message" name="message" rows="7" required></textarea>
+          <button class="btn-primary" type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <img src="logo.png" alt="">
+          <span>Synaxis</span>
+        </div>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <p class="footer-labs">Labs&ensp;·&ensp;<a href="extension_synaxarion.html">Synaxarion</a>&ensp;·&ensp;<a href="extension_hymns.html">Common Hymns</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
