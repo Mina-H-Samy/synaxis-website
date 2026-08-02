@@ -14,8 +14,20 @@
   --btn-fill-hover: #c2a069;
   --btn-ink: #241a0c;
   --red: #8e2f2f;
-  --serif: "EB Garamond", Garamond, "Times New Roman", serif;
+  --serif: "Linux Libertine", "EB Garamond", Garamond, "Times New Roman", serif;
   --radius: 18px;
+}
+
+@font-face {
+  font-family: "Dihjauti";
+  src: url("fonts/Dihjauti-wordmark.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Linux Libertine";
+  src: url("fonts/LinLibertine_R.ttf") format("truetype");
+  font-display: swap;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -109,9 +121,9 @@ a:hover { color: #ddbe7f; }
 .brand { display: flex; align-items: center; gap: 14px; color: var(--ink); }
 .brand img { width: 44px; height: 44px; }
 .brand span {
-  font-size: 1.45rem;
-  font-variant: small-caps;
-  letter-spacing: 0.16em;
+  font-family: "Dihjauti", var(--serif);
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
 }
 
 .nav-links { margin-left: auto; display: flex; gap: 26px; }
@@ -276,9 +288,9 @@ h2 {
 .shot.crop.from-right img { object-position: right top; }
 .shot.crop.from-center img { object-position: center 22%; }
 
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.duo .shot { height: 420px; }
-.duo .shot img { height: 100%; object-fit: cover; object-position: center top; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+
+.shot.compact { max-width: 440px; margin: 0 auto; }
 
 .caption {
   margin-top: 12px;
@@ -506,7 +518,7 @@ footer {
   .nav-links { display: none; }
   .nav .wrap { justify-content: center; }
 
-  .shot.crop, .duo .shot, .manuscript-pair .shot { height: 380px; }
+  .shot.crop, .manuscript-pair .shot { height: 380px; }
   .hero-shot { height: 460px; }
 }
 
@@ -515,5 +527,5 @@ footer {
   .duo { grid-template-columns: 1fr; }
   .store-bar .wrap { gap: 7px; }
   .store-btn { padding: 6px 13px; font-size: 0.85rem; }
-  .shot.crop, .duo .shot, .manuscript-pair .shot { height: 320px; }
+  .shot.crop, .manuscript-pair .shot { height: 320px; }
 }

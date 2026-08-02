@@ -6,9 +6,6 @@
   <title>Contact — Synaxis</title>
   <meta name="description" content="Get in touch with the Synaxis team — feature requests, new content, or adding your language.">
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
   <link href="style.css" rel="stylesheet">
 </head>
 <body>
@@ -16,15 +13,11 @@
   <!-- Nav -->
   <nav class="nav">
     <div class="wrap">
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" aria-label="Synaxis">
         <img src="logo.png" alt="Synaxis logo">
-        <span>Synaxis</span>
+        <span lang="cop">ⲤⲨⲚⲀⲜⲒⲤ</span>
       </a>
       <div class="nav-links">
-        <a href="index.html#heritage">Heritage</a>
-        <a href="index.html#features">Features</a>
-        <a href="index.html#presenting">Presenting</a>
-        <a href="index.html#languages">Languages</a>
         <a href="contact.html">Contact</a>
       </div>
     </div>
@@ -36,14 +29,16 @@
         <div class="contact-copy">
           <p class="kicker">Contact</p>
           <h2>We would love to hear from you</h2>
-          <p>Write to us about anything — we read every message. In particular:</p>
+          <p>Write to us to get help with:</p>
           <ul>
-            <li>Requesting a feature, or reporting something that isn't right</li>
-            <li>Requesting new content — a hymn, a prayer, a practice you miss</li>
+            <li>Requesting features, new content, or reporting something that isn't right</li>
+            <li>Customising Synaxis to suit your parish</li>
             <li>Adding your language: Synaxis was built for all Coptic congregations around the world, and the platform is ready to integrate content in any language</li>
           </ul>
         </div>
         <form class="contact-form" action="https://formspree.io/f/xkgwnnql" method="POST">
+          <label for="name">Name</label>
+          <input type="name" id="name" name="name" required>
           <label for="email">Email address</label>
           <input type="email" id="email" name="email" required autocomplete="email">
           <label for="message">Your message</label>
@@ -67,7 +62,6 @@
           <a href="contact.html">Contact</a>
         </div>
       </div>
-      <p class="footer-labs">Labs&ensp;·&ensp;<a href="extension_synaxarion.html">Synaxarion</a>&ensp;·&ensp;<a href="extension_hymns.html">Common Hymns</a></p>
     </div>
   </footer>
 
