@@ -1,19 +1,59 @@
-/* Synaxis — site stylesheet */
+/* Synaxis — site stylesheet
+   Rides on daisyUI 5 (loaded from CDN before this file).
+   Custom daisyUI theme "synaxis": caramellatte base colours + coffee component colours. */
+
+[data-theme="synaxis"] {
+  color-scheme: light;
+
+  /* Base surfaces — caramellatte creams */
+  --color-base-100: oklch(98% 0.016 73.684);
+  --color-base-200: oklch(95% 0.038 75.164);
+  --color-base-300: oklch(90% 0.076 70.697);
+  /* Ink — deep coffee brown instead of caramellatte's reddish brown */
+  --color-base-content: oklch(30% 0.041 55);
+
+  /* Components — coffee */
+  --color-primary: oklch(71.996% 0.123 62.756);
+  --color-primary-content: oklch(14.399% 0.024 62.756);
+  --color-secondary: oklch(34.465% 0.029 199.194);
+  --color-secondary-content: oklch(86.893% 0.005 199.194);
+  --color-accent: oklch(42.621% 0.074 224.389);
+  --color-accent-content: oklch(88.524% 0.014 224.389);
+  --color-neutral: oklch(28% 0.035 55);
+  --color-neutral-content: oklch(95% 0.038 75.164);
+  --color-info: oklch(79.49% 0.063 184.558);
+  --color-info-content: oklch(15.898% 0.012 184.558);
+  --color-success: oklch(74.722% 0.072 131.116);
+  --color-success-content: oklch(14.944% 0.014 131.116);
+  --color-warning: oklch(88.15% 0.14 87.722);
+  --color-warning-content: oklch(17.63% 0.028 87.722);
+  --color-error: oklch(77.318% 0.128 31.871);
+  --color-error-content: oklch(15.463% 0.025 31.871);
+
+  /* Shape & feel — rounded-rectangle, not capsule */
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 1;
+}
 
 :root {
-  --bg: #2b231b;
-  --bg-raised: #332a21;
-  --bg-panel: #382e24;
-  --ink: #ece3d2;
-  --ink-muted: #baab96;
-  --ink-faint: #8d7f6c;
-  --gold: #c9a768;
-  --gold-soft: rgba(201, 167, 104, 0.4);
-  --gold-faint: rgba(201, 167, 104, 0.16);
-  --btn-fill: #b3925a;
-  --btn-fill-hover: #c2a069;
-  --btn-ink: #241a0c;
-  --red: #8e2f2f;
+  --bg: var(--color-base-100);
+  --bg-raised: var(--color-base-200);
+  --bg-panel: var(--color-base-200);
+  --ink: var(--color-base-content);
+  --ink-muted: color-mix(in oklab, var(--color-base-content) 76%, var(--color-base-100));
+  --ink-faint: color-mix(in oklab, var(--color-base-content) 52%, var(--color-base-100));
+  /* Text-accent caramel: the old gold, darkened to read on cream */
+  --gold: oklch(52% 0.105 65);
+  --gold-hover: oklch(44% 0.1 60);
+  --gold-soft: color-mix(in oklab, var(--gold) 40%, transparent);
+  --gold-faint: color-mix(in oklab, var(--gold) 12%, transparent);
+  --shadow: 0 18px 40px oklch(35% 0.06 60 / 0.14);
   --serif: "Linux Libertine", "EB Garamond", Garamond, "Times New Roman", serif;
   --radius: 18px;
 }
@@ -30,7 +70,11 @@
   font-display: swap;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* Targeted reset — a universal padding reset would override daisyUI's
+   layered component styles (inputs, buttons, badges). */
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; }
 
 html { scroll-behavior: smooth; }
 
@@ -46,17 +90,25 @@ body {
 img { max-width: 100%; display: block; }
 
 a { color: var(--gold); text-decoration: none; }
-a:hover { color: #ddbe7f; }
+a:hover { color: var(--gold-hover); }
 
-::selection { background: var(--gold-soft); }
+::selection { background: color-mix(in oklab, var(--color-primary) 45%, transparent); }
 
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- daisyUI component tuning ---------- */
+
+.btn { font-family: var(--serif); letter-spacing: 0.03em; }
+
+.cta-row .btn.btn-lg { padding-inline: 30px; font-size: 1.1rem; font-weight: 600; }
+
+.badge { font-family: var(--serif); letter-spacing: 0.12em; text-transform: uppercase; }
 
 /* ---------- Top store bar ---------- */
 
 .store-bar {
-  border-bottom: 1px solid var(--gold-faint);
-  background: #241d16;
+  border-bottom: 1px solid var(--color-base-300);
+  background: var(--bg-raised);
 }
 
 .store-bar .wrap {
@@ -69,48 +121,17 @@ a:hover { color: #ddbe7f; }
 }
 
 .store-btn {
-  display: inline-flex;
-  align-items: center;
   gap: 8px;
+  height: auto;
   padding: 7px 18px;
-  border: 1px solid var(--gold-soft);
-  border-radius: 999px;
   font-size: 0.95rem;
   letter-spacing: 0.04em;
-  color: var(--ink);
   white-space: nowrap;
-  transition: border-color 0.2s, background 0.2s, color 0.2s;
 }
 
 .store-btn svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 
-.store-btn:hover { border-color: var(--gold); background: var(--gold-faint); color: var(--ink); }
-
-.store-btn.soon {
-  border-color: rgba(186, 171, 150, 0.25);
-  color: var(--ink-faint);
-  cursor: default;
-}
-.store-btn.soon:hover { background: none; border-color: rgba(186, 171, 150, 0.25); color: var(--ink-faint); }
-
-.store-btn .badge {
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  border: 1px solid rgba(186, 171, 150, 0.3);
-  border-radius: 999px;
-  padding: 1px 7px;
-}
-
-.store-btn.web {
-  border: none;
-  background: var(--btn-fill);
-  color: var(--btn-ink);
-  font-weight: 600;
-}
-.store-btn.web .badge { color: #4a3919; border-color: rgba(36, 26, 12, 0.35); }
-.store-btn.web:hover { background: var(--btn-fill-hover); color: var(--btn-ink); }
+.store-btn.soon { opacity: 0.6; cursor: default; pointer-events: none; }
 
 /* ---------- Nav ---------- */
 
@@ -187,36 +208,13 @@ a:hover { color: #ddbe7f; }
 
 .hero .cta-row { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; }
 
-.btn-primary {
-  display: inline-block;
-  padding: 13px 30px;
-  border-radius: 999px;
-  background: var(--btn-fill);
-  color: var(--btn-ink);
-  font-size: 1.1rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-}
-.btn-primary:hover { background: var(--btn-fill-hover); color: var(--btn-ink); }
-
-.btn-ghost {
-  display: inline-block;
-  padding: 13px 30px;
-  border-radius: 999px;
-  border: 1px solid var(--gold-soft);
-  color: var(--ink);
-  font-size: 1.1rem;
-  letter-spacing: 0.03em;
-}
-.btn-ghost:hover { border-color: var(--gold); background: var(--gold-faint); color: var(--ink); }
-
 .hero-shot {
   position: relative;
   height: 600px;
   border-radius: var(--radius);
-  border: 1px solid rgba(201, 167, 104, 0.3);
+  border: 1px solid var(--color-base-300);
   overflow: hidden;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow);
 }
 
 .hero-shot img {
@@ -273,8 +271,8 @@ h2 {
 
 .shot {
   border-radius: var(--radius);
-  border: 1px solid rgba(201, 167, 104, 0.25);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--color-base-300);
+  box-shadow: var(--shadow);
   overflow: hidden;
   background: var(--bg-raised);
 }
@@ -303,9 +301,9 @@ h2 {
 /* ---------- Manuscript band ---------- */
 
 .band {
-  background: #241d16;
-  border-top: 1px solid var(--gold-faint);
-  border-bottom: 1px solid var(--gold-faint);
+  background: var(--bg-raised);
+  border-top: 1px solid var(--color-base-300);
+  border-bottom: 1px solid var(--color-base-300);
 }
 
 .manuscript-pair {
@@ -336,18 +334,18 @@ h2 {
 
 .lang-table-holder {
   margin-top: 52px;
-  border: 1px solid var(--gold-faint);
+  border: 1px solid var(--color-base-300);
   border-radius: var(--radius);
   overflow-x: auto;
-  background: var(--bg-raised);
+  background: var(--bg);
 }
 
-table.lang { width: 100%; border-collapse: collapse; min-width: 560px; }
+table.lang { width: 100%; min-width: 560px; }
 
 table.lang th, table.lang td {
   text-align: left;
   padding: 14px 22px;
-  border-bottom: 1px solid rgba(200, 164, 92, 0.1);
+  border-bottom: 1px solid var(--color-base-200);
   font-size: 1.1rem;
 }
 
@@ -382,7 +380,7 @@ table.lang td:last-child { color: var(--ink-muted); }
 /* ---------- Footer ---------- */
 
 footer {
-  border-top: 1px solid var(--gold-faint);
+  border-top: 1px solid var(--color-base-300);
   padding: 40px 0 30px;
   font-size: 1rem;
   color: var(--ink-muted);
@@ -408,9 +406,9 @@ footer {
   margin-top: 26px;
   text-align: center;
   font-size: 0.72rem;
-  color: #55493a;
+  color: color-mix(in oklab, var(--color-base-content) 38%, var(--color-base-100));
 }
-.footer-labs a { color: #62543f; }
+.footer-labs a { color: color-mix(in oklab, var(--color-base-content) 45%, var(--color-base-100)); }
 .footer-labs a:hover { color: var(--ink-faint); }
 
 /* ---------- Contact page ---------- */
@@ -447,7 +445,7 @@ footer {
 
 .contact-form {
   background: var(--bg-raised);
-  border: 1px solid var(--gold-faint);
+  border: 1px solid var(--color-base-300);
   border-radius: var(--radius);
   padding: 36px;
 }
@@ -460,32 +458,17 @@ footer {
   margin-bottom: 8px;
 }
 
-.contact-form input,
-.contact-form textarea {
+.contact-form .input,
+.contact-form .textarea {
   width: 100%;
-  background: var(--bg);
-  border: 1px solid rgba(200, 164, 92, 0.25);
-  border-radius: 10px;
-  color: var(--ink);
+  height: auto;
   font-family: var(--serif);
   font-size: 1.1rem;
   padding: 12px 14px;
   margin-bottom: 24px;
 }
 
-.contact-form input:focus,
-.contact-form textarea:focus {
-  outline: none;
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px var(--gold-faint);
-}
-
-.contact-form button {
-  width: 100%;
-  border: none;
-  cursor: pointer;
-  font-family: var(--serif);
-}
+.contact-form .btn { width: 100%; }
 
 /* ---------- Reveal animation ---------- */
 
@@ -526,6 +509,8 @@ footer {
   body { font-size: 1.1rem; }
   .duo { grid-template-columns: 1fr; }
   .store-bar .wrap { gap: 7px; }
-  .store-btn { padding: 6px 13px; font-size: 0.85rem; }
+  .store-btn { font-size: 0.85rem; }
   .shot.crop, .manuscript-pair .shot { height: 320px; }
 }
+
+
