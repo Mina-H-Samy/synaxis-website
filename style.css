@@ -34,7 +34,48 @@
   --color-error: #ff2d55;
   --color-error-content: #2a0710;
 
-  /* Shape & feel — rounded-rectangle, not capsule */
+  /* Text-accent: the burnt amber the app's light themes use for the antiphonal.
+     The honey below cannot play this part on cream — it scores 1.3:1. */
+  --gold: #8f4a00;
+  --gold-hover: #713a00;
+  --shadow: 0 18px 40px rgb(33 26 19 / 0.16);
+}
+
+/* The same palette the right way up — the app's signature theme as it actually
+   ships, rather than inverted. Honey leads here because it has an espresso
+   ground to sit on; the burnt amber that leads on cream would sink into it. */
+[data-theme="synaxis-dark"] {
+  color-scheme: dark;
+
+  --color-base-100: #211a13;
+  --color-base-200: #2a2119;
+  --color-base-300: #362f28;
+  --color-base-content: #f0e4d2;
+
+  --color-primary: #ffd08a;
+  --color-primary-content: #211a13;
+  --color-secondary: #ac8e68;
+  --color-secondary-content: #211a13;
+  --color-accent: #ac8e68;
+  --color-accent-content: #211a13;
+  --color-neutral: #362f28;
+  --color-neutral-content: #f0e4d2;
+  --color-info: #7aa2c8;
+  --color-info-content: #0b1420;
+  --color-success: #30d158;
+  --color-success-content: #06210d;
+  --color-warning: #ffd08a;
+  --color-warning-content: #211a13;
+  --color-error: #ff375f;
+  --color-error-content: #2a0710;
+
+  --gold: #ffd08a;
+  --gold-hover: #ffdfae;
+  --shadow: 0 18px 40px rgb(0 0 0 / 0.45);
+}
+
+/* Shape & feel — rounded-rectangle, not capsule. Shared by both themes. */
+:root {
   --radius-selector: 0.5rem;
   --radius-field: 0.5rem;
   --radius-box: 1rem;
@@ -51,13 +92,9 @@
   --bg-panel: var(--color-base-200);
   --ink: var(--color-base-content);
   --ink-muted: color-mix(in oklab, var(--color-base-content) 76%, var(--color-base-100));
-  --ink-faint: color-mix(in oklab, var(--color-base-content) 52%, var(--color-base-100));
-  /* Text-accent: the burnt amber the app's light themes use for the antiphonal */
-  --gold: #8f4a00;
-  --gold-hover: #713a00;
+  --ink-faint: color-mix(in oklab, var(--color-base-content) 64%, var(--color-base-100));
   --gold-soft: color-mix(in oklab, var(--gold) 40%, transparent);
   --gold-faint: color-mix(in oklab, var(--gold) 12%, transparent);
-  --shadow: 0 18px 40px rgb(33 26 19 / 0.16);
   --serif: "Linux Libertine", "EB Garamond", Garamond, "Times New Roman", serif;
   --radius: 18px;
 }
@@ -107,6 +144,16 @@ a:not(.btn):hover { color: var(--gold-hover); }
 /* ---------- daisyUI component tuning ---------- */
 
 .btn { font-family: var(--serif); letter-spacing: 0.03em; }
+
+/* daisyUI's generic .btn:hover repaints an outline button's border with its new
+   fill — color-mix(base-200, #000 7%) — which on a dark ground means the border
+   simply vanishes on hover. Keep the border, tint the inside instead. */
+.btn-outline:hover {
+  --btn-bg: color-mix(in oklab, var(--btn-color, var(--color-base-content)) 12%, transparent);
+  --btn-border: var(--btn-color, var(--color-base-content));
+  --btn-inset: 0 0 0 0 oklch(0% 0 0/0);
+  --btn-shadow: 0 0 0 0 oklch(0% 0 0/0);
+}
 
 .cta-row .btn.btn-lg { padding-inline: 30px; font-size: 1.1rem; font-weight: 600; }
 
@@ -423,9 +470,9 @@ footer {
   margin-top: 26px;
   text-align: center;
   font-size: 0.72rem;
-  color: color-mix(in oklab, var(--color-base-content) 38%, var(--color-base-100));
+  color: color-mix(in oklab, var(--color-base-content) 58%, var(--color-base-100));
 }
-.footer-labs a { color: color-mix(in oklab, var(--color-base-content) 45%, var(--color-base-100)); }
+.footer-labs a { color: color-mix(in oklab, var(--color-base-content) 64%, var(--color-base-100)); }
 .footer-labs a:hover { color: var(--ink-faint); }
 
 /* ---------- Contact page ---------- */
