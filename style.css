@@ -1,34 +1,38 @@
 /* Synaxis — site stylesheet
    Rides on daisyUI 5 (loaded from CDN before this file).
-   Custom daisyUI theme "synaxis": caramellatte base colours + coffee component colours. */
+   Custom daisyUI theme "synaxis": the app's signature reader theme, inverted.
+   The app is parchment on espresso; the site is espresso on parchment. The shared
+   values are the app's own — see synaxis/sharedLogic/.../theme/Theme.kt:
+     #211a13 signature bg, #f0e4d2 signature text, #ffd08a antiphonal,
+     #362f28 slide footer, #8f4a00 light-theme antiphonal, and the role colours. */
 
 [data-theme="synaxis"] {
   color-scheme: light;
 
-  /* Base surfaces — caramellatte creams */
-  --color-base-100: oklch(98% 0.016 73.684);
-  --color-base-200: oklch(95% 0.038 75.164);
-  --color-base-300: oklch(90% 0.076 70.697);
-  /* Ink — deep coffee brown instead of caramellatte's reddish brown */
-  --color-base-content: oklch(30% 0.041 55);
+  /* Base surfaces — the app's parchment, lightened for a page ground */
+  --color-base-100: #faf5ec;
+  --color-base-200: #f0e4d2;
+  --color-base-300: #e2d3ba;
+  /* Ink — the app's signature background, verbatim */
+  --color-base-content: #211a13;
 
-  /* Components — coffee */
-  --color-primary: oklch(71.996% 0.123 62.756);
-  --color-primary-content: oklch(14.399% 0.024 62.756);
-  --color-secondary: oklch(34.465% 0.029 199.194);
-  --color-secondary-content: oklch(86.893% 0.005 199.194);
-  --color-accent: oklch(42.621% 0.074 224.389);
-  --color-accent-content: oklch(88.524% 0.014 224.389);
-  --color-neutral: oklch(28% 0.035 55);
-  --color-neutral-content: oklch(95% 0.038 75.164);
-  --color-info: oklch(79.49% 0.063 184.558);
-  --color-info-content: oklch(15.898% 0.012 184.558);
-  --color-success: oklch(74.722% 0.072 131.116);
-  --color-success-content: oklch(14.944% 0.014 131.116);
-  --color-warning: oklch(88.15% 0.14 87.722);
-  --color-warning-content: oklch(17.63% 0.028 87.722);
-  --color-error: oklch(77.318% 0.128 31.871);
-  --color-error-content: oklch(15.463% 0.025 31.871);
+  /* Components — the app's antiphonal ambers and role colours */
+  --color-primary: #8f4a00;
+  --color-primary-content: #fdf6ea;
+  --color-secondary: #ac8e68;
+  --color-secondary-content: #211a13;
+  --color-accent: #ffd08a;
+  --color-accent-content: #211a13;
+  --color-neutral: #362f28;
+  --color-neutral-content: #f0e4d2;
+  --color-info: #4a6c8f;
+  --color-info-content: #f2f6fa;
+  --color-success: #34c759;
+  --color-success-content: #10240f;
+  --color-warning: #ffd08a;
+  --color-warning-content: #211a13;
+  --color-error: #ff2d55;
+  --color-error-content: #2a0710;
 
   /* Shape & feel — rounded-rectangle, not capsule */
   --radius-selector: 0.5rem;
@@ -48,12 +52,12 @@
   --ink: var(--color-base-content);
   --ink-muted: color-mix(in oklab, var(--color-base-content) 76%, var(--color-base-100));
   --ink-faint: color-mix(in oklab, var(--color-base-content) 52%, var(--color-base-100));
-  /* Text-accent caramel: the old gold, darkened to read on cream */
-  --gold: oklch(52% 0.105 65);
-  --gold-hover: oklch(44% 0.1 60);
+  /* Text-accent: the burnt amber the app's light themes use for the antiphonal */
+  --gold: #8f4a00;
+  --gold-hover: #713a00;
   --gold-soft: color-mix(in oklab, var(--gold) 40%, transparent);
   --gold-faint: color-mix(in oklab, var(--gold) 12%, transparent);
-  --shadow: 0 18px 40px oklch(35% 0.06 60 / 0.14);
+  --shadow: 0 18px 40px rgb(33 26 19 / 0.16);
   --serif: "Linux Libertine", "EB Garamond", Garamond, "Times New Roman", serif;
   --radius: 18px;
 }
@@ -89,8 +93,12 @@ body {
 
 img { max-width: 100%; display: block; }
 
-a { color: var(--gold); text-decoration: none; }
-a:hover { color: var(--gold-hover); }
+/* Not `a` alone: this file is unlayered and daisyUI's CDN CSS is inside @layer,
+   so a bare `a { color }` beats `.btn-primary { color: … }` and paints button
+   labels the same colour as their own fill. Buttons keep daisyUI's pairing. */
+a:not(.btn) { color: var(--gold); text-decoration: none; }
+a:not(.btn):hover { color: var(--gold-hover); }
+.store-btn.btn-outline { color: var(--gold); }
 
 ::selection { background: color-mix(in oklab, var(--color-primary) 45%, transparent); }
 
@@ -132,6 +140,15 @@ a:hover { color: var(--gold-hover); }
 .store-btn svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 
 .store-btn.soon { opacity: 0.6; cursor: default; pointer-events: none; }
+
+/* The Web chip stays a highlight, but the honey accent rather than the primary
+   fill — primary is now dark enough that it outshouted the live store links. */
+.store-btn.web {
+  background: var(--color-accent);
+  border-color: color-mix(in oklab, var(--color-accent) 70%, var(--color-base-content));
+  color: var(--color-accent-content);
+  cursor: default;
+}
 
 /* ---------- Nav ---------- */
 
