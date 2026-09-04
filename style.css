@@ -38,6 +38,9 @@
      The honey below cannot play this part on cream — it scores 1.3:1. */
   --gold: #8f4a00;
   --gold-hover: #713a00;
+  /* Hover for the filled accent chip. It steps toward the ink here, away from
+     it on espresso — the same size of step either way, opposite directions. */
+  --accent-hover: #e1b77a;
   --shadow: 0 18px 40px rgb(33 26 19 / 0.16);
 }
 
@@ -71,6 +74,7 @@
 
   --gold: #ffd08a;
   --gold-hover: #ffdfae;
+  --accent-hover: #c0a787;
   --shadow: 0 18px 40px rgb(0 0 0 / 0.45);
 }
 
@@ -195,8 +199,12 @@ a:not(.btn):hover { color: var(--gold-hover); }
   color: var(--color-accent-content);
 }
 
+/* .btn-outline:hover tints a transparent fill, so the filled Web chip cannot
+   borrow it — it would sit inert next to three buttons that visibly react.
+   This moves it by roughly the same amount those do: ~25 sRGB points. */
 .store-btn.web:hover {
-  background: color-mix(in oklab, var(--color-accent) 88%, var(--color-base-content));
+  background: var(--accent-hover);
+  border-color: color-mix(in oklab, var(--accent-hover) 70%, var(--color-base-content));
 }
 
 /* ---------- Nav ---------- */
