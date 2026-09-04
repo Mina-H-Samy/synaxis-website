@@ -186,15 +186,12 @@ a:not(.btn):hover { color: var(--gold-hover); }
 
 .store-btn svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 
-.store-btn.soon { opacity: 0.6; cursor: default; pointer-events: none; }
-
 /* The Web chip stays a highlight, but the honey accent rather than the primary
    fill — primary is now dark enough that it outshouted the live store links. */
 .store-btn.web {
   background: var(--color-accent);
   border-color: color-mix(in oklab, var(--color-accent) 70%, var(--color-base-content));
   color: var(--color-accent-content);
-  cursor: default;
 }
 
 /* ---------- Nav ---------- */
