@@ -1,590 +1,240 @@
-/* Synaxis — site stylesheet
-   Rides on daisyUI 5 (loaded from CDN before this file).
-   Custom daisyUI theme "synaxis": the app's signature reader theme, inverted.
-   The app is parchment on espresso; the site is espresso on parchment. The shared
-   values are the app's own — see synaxis/sharedLogic/.../theme/Theme.kt:
-     #211a13 signature bg, #f0e4d2 signature text, #ffd08a antiphonal,
-     #362f28 slide footer, #8f4a00 light-theme antiphonal, and the role colours. */
+/* Synaxis: the Library on parchment.
+   One hand-written stylesheet for index.html, contact.html and privacy.html. No framework, no script.
+   Design: _docs/specs/2026-12-30-library-on-parchment-design.md */
 
-[data-theme="synaxis"] {
-  color-scheme: light;
+/* ---------- type: the app's own faces, cut down by _tools/assets.py ---------- */
+@font-face{font-family:"Libertine";src:url(fonts/libertine.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cinzel";src:url(fonts/cinzel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Antinoou";src:url(fonts/antinoou.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Scheherazade";src:url(fonts/scheherazade.woff2) format("woff2");font-display:swap}
+/* Dihjauti Bold, the letters of the wordmark only */
+@font-face{font-family:"Dihjauti";src:url(fonts/dihjauti-bold-wordmark.woff2) format("woff2");font-display:block}
 
-  /* Base surfaces — the app's parchment, lightened for a page ground */
-  --color-base-100: #faf5ec;
-  --color-base-200: #f0e4d2;
-  --color-base-300: #e2d3ba;
-  /* Ink — the app's signature background, verbatim */
-  --color-base-content: #211a13;
-
-  /* Components — the app's antiphonal ambers and role colours */
-  --color-primary: #8f4a00;
-  --color-primary-content: #fdf6ea;
-  --color-secondary: #ac8e68;
-  --color-secondary-content: #211a13;
-  --color-accent: #ffd08a;
-  --color-accent-content: #211a13;
-  --color-neutral: #362f28;
-  --color-neutral-content: #f0e4d2;
-  --color-info: #4a6c8f;
-  --color-info-content: #f2f6fa;
-  --color-success: #34c759;
-  --color-success-content: #10240f;
-  --color-warning: #ffd08a;
-  --color-warning-content: #211a13;
-  --color-error: #ff2d55;
-  --color-error-content: #2a0710;
-
-  /* Text-accent: the burnt amber the app's light themes use for the antiphonal.
-     The honey below cannot play this part on cream — it scores 1.3:1. */
-  --gold: #8f4a00;
-  --gold-hover: #713a00;
-  /* Hover for the filled accent chip. It steps toward the ink here, away from
-     it on espresso — the same size of step either way, opposite directions. */
-  --accent-hover: #e1b77a;
-  --shadow: 0 18px 40px rgb(33 26 19 / 0.16);
+:root{
+  --ink:#231b13;
+  --muted:#524631;                     /* 4.5:1 or better on the darkest parchment */
+  --rubric:#8a2318;
+  --anti:#8f4a00;                      /* alternate verses */
+  --orn:#2b2118;                       /* the headpiece */
+  --rule:rgba(43,33,24,.26);           /* hairlines */
+  --pale:#f3e8d0;
+  --lift:0 1px 1px rgba(60,40,15,.45),0 14px 22px -12px rgba(60,40,15,.6);
 }
 
-/* The same palette the right way up — the app's signature theme as it actually
-   ships, rather than inverted. Honey leads here because it has an espresso
-   ground to sit on; the burnt amber that leads on cream would sink into it. */
-[data-theme="synaxis-dark"] {
-  color-scheme: dark;
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{background:#e6d8bb;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
-  --color-base-100: #211a13;
-  --color-base-200: #2a2119;
-  --color-base-300: #362f28;
-  --color-base-content: #f0e4d2;
+/* The parchment: three tiles of unrelated sizes multiplied over a base colour, so the pattern
+   never visibly repeats: fine grain, mottling with foxing, and broad clouding. */
+body{
+  min-height:100vh;
+  color:var(--ink);
+  font-family:Libertine,Georgia,"Times New Roman",serif;
+  font-size:20px;line-height:1.5;
+  font-variant-numeric:oldstyle-nums;
+  font-synthesis:none;                 /* the app ships no italic or bold of these faces */
+  -webkit-font-smoothing:antialiased;
+  background-color:#f8f0df;
+  background-image:url(img/parchment-grain.jpg),url(img/parchment-mottle.jpg),url(img/parchment-clouds.jpg);
+  background-size:400px 400px,1130px 1130px,1500px 1500px;
+  background-blend-mode:multiply;
+  box-shadow:inset 0 0 clamp(70px,17vw,240px) rgba(122,88,44,.22);
+}
+h1,h2,h3,b,strong,dt{font-weight:400}
+img,svg{display:block}
+img{max-width:100%;height:auto}
+ul{list-style:none}
+a{color:var(--rubric);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--rubric);outline-offset:3px;border-radius:2px}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
 
-  --color-primary: #ffd08a;
-  --color-primary-content: #211a13;
-  --color-secondary: #ac8e68;
-  --color-secondary-content: #211a13;
-  --color-accent: #ac8e68;
-  --color-accent-content: #211a13;
-  --color-neutral: #362f28;
-  --color-neutral-content: #f0e4d2;
-  --color-info: #7aa2c8;
-  --color-info-content: #0b1420;
-  --color-success: #30d158;
-  --color-success-content: #06210d;
-  --color-warning: #ffd08a;
-  --color-warning-content: #211a13;
-  --color-error: #ff375f;
-  --color-error-content: #2a0710;
+.inner{max-width:1116px;margin:0 auto;padding:0 28px 110px}
 
-  --gold: #ffd08a;
-  --gold-hover: #ffdfae;
-  --accent-hover: #c0a787;
-  --shadow: 0 18px 40px rgb(0 0 0 / 0.45);
+.cop{font-family:Antinoou,Libertine,serif}
+.ar{font-family:Scheherazade,serif;direction:rtl}
+.cz{font-family:Cinzel,Libertine,serif;font-variant-numeric:lining-nums}
+.wordmark{font-family:Dihjauti,Antinoou,serif;letter-spacing:.05em}
+
+/* ---------- brand ---------- */
+.brand{text-align:center;padding:44px 0 36px}
+.brand img{width:96px;height:96px;margin:0 auto 16px;mix-blend-mode:multiply}
+.brand h1{font-size:inherit;line-height:inherit}
+.brand .wordmark{display:block;font-size:52px;line-height:1}
+.brand .tagline{display:block;font-family:Cinzel,Libertine,serif;font-size:15px;letter-spacing:.2em;color:var(--muted);margin-top:14px}
+
+/* ---------- the wall of covers, in the order of the app's home screen ---------- */
+.wall{display:grid;grid-template-columns:repeat(6,1fr);gap:22px 18px}
+.cover{position:relative;container-type:inline-size;border-radius:8px;overflow:hidden;box-shadow:var(--lift)}
+.cover img{width:100%}
+.cover span{
+  position:absolute;left:0;right:0;bottom:9%;
+  background:rgba(240,228,210,.64);color:#211a13;
+  font-family:Cinzel,Libertine,serif;letter-spacing:.05em;text-align:center;line-height:1.5;
+  font-size:13px;font-size:max(9.5px,9cqw);          /* the name keeps its size against the cover, as in the app */
+  padding:.34em 0 .28em;
+}
+.lead{text-align:center;max-width:660px;margin:50px auto 0;font-size:24px;line-height:1.4;text-wrap:balance}
+
+/* ---------- the store badges: Apple's and Google's artwork, unaltered, all at one height.
+   Google's file carries its own clear space, which the negative margin takes back. ---------- */
+.stores{--b:46px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;margin-top:34px}
+.stores a{flex:none}
+.stores img{height:var(--b);width:auto;max-width:none}
+.stores img.gp{height:calc(var(--b)*250/168);margin:calc(var(--b)*-41/168)}
+
+/* ---------- the site's own button: the web app, and Send on the contact page ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  height:46px;min-width:132px;padding:0 22px 0 18px;
+  background:var(--ink);color:#fffaf0;
+  border:1px solid #a6a6a6;border-radius:7px;          /* the border and corners of the badges beside it */
+  font-family:Cinzel,Libertine,serif;font-size:18px;letter-spacing:.14em;line-height:1;
+  text-decoration:none;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,244,220,.14);
+  transition:background-color .15s,color .15s;
+}
+.btn:hover{background:var(--rubric);color:#fffaf0}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:22px;height:22px;flex:none}
+
+/* ---------- sections ---------- */
+.sec{margin-top:96px}
+.sect{font-family:Cinzel,Libertine,serif;font-variant-numeric:lining-nums;font-size:25px;line-height:1.32;letter-spacing:.1em;text-align:center;max-width:800px;margin:0 auto;text-wrap:balance}
+/* the roundel between two tapering hairlines, under every title */
+.orn{width:min(378px,100%);aspect-ratio:220/28;margin:14px auto 0;color:var(--ink)}
+.intro{text-align:center;max-width:640px;margin:26px auto 0;text-wrap:pretty}
+.nb{white-space:nowrap}   /* a hyphenated word that must not break at its hyphen */
+
+/* ---------- a footnote as the app shows it, closing the section on scholarship ---------- */
+.note{max-width:520px;margin:40px auto 0}
+.note img{width:100%;border-radius:8px;box-shadow:var(--lift)}
+
+/* ---------- the deck of sources: one line of cards, each lying on the one before ---------- */
+.deck{display:flex;align-items:flex-end;height:184px;margin-top:40px}
+.deck .c{flex:1 1 0;min-width:0;height:100%;position:relative}
+.deck .c:last-child{flex:0 0 var(--w)}               /* the top card shows whole */
+.deck img{
+  position:absolute;left:0;bottom:0;width:var(--w);height:var(--h);max-width:none;border-radius:2px;
+  transform:rotate(var(--r)) translateY(var(--y));transform-origin:50% 100%;
+  box-shadow:-2px 0 5px -1px rgba(40,25,10,.55),0 8px 12px -7px rgba(40,25,10,.65);
 }
 
-/* Shape & feel — rounded-rectangle, not capsule. Shared by both themes. */
-:root {
-  --radius-selector: 0.5rem;
-  --radius-field: 0.5rem;
-  --radius-box: 1rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 1;
-  --noise: 1;
+/* ---------- the manuscript page, and the same text as Synaxis sets it ---------- */
+.beside{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1fr);gap:52px;margin-top:44px;align-items:start}
+/* the photograph is multiplied into the parchment, its edges faded */
+.beside .page{
+  width:100%;mix-blend-mode:multiply;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 3%,#000 96%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 3%,#000 96%,transparent);
+  mask-composite:intersect;
+}
+.beside figcaption{text-align:center;font-size:16.5px;line-height:1.45;color:var(--muted);margin-top:14px}
+.synaxis{padding-top:7%}
+
+/* the headpiece: the app's five pieces, tinted as ink through a mask; the middle piece repeats */
+.hp{--u:60px;color:var(--orn)}
+.hp-band{display:flex;height:var(--u)}
+.hp i{display:block;background:currentColor;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.hp1,.hp3{width:calc(var(--u)*300/220);flex:none}
+.hp1{-webkit-mask-image:url(img/headpiece/1.png);mask-image:url(img/headpiece/1.png);margin-right:-1px}
+.hp3{-webkit-mask-image:url(img/headpiece/3.png);mask-image:url(img/headpiece/3.png);margin-left:-1px}
+.hp .hp2{flex:1;-webkit-mask-image:url(img/headpiece/2.png);mask-image:url(img/headpiece/2.png);-webkit-mask-size:auto 100%;mask-size:auto 100%;-webkit-mask-repeat:round;mask-repeat:round}
+.hp-drops{display:flex;align-items:flex-start;margin-top:-1px}
+.hp4,.hp5{width:calc(var(--u)*300/220);height:calc(var(--u)*157/220);flex:none}
+.hp4{-webkit-mask-image:url(img/headpiece/4.png);mask-image:url(img/headpiece/4.png)}
+.hp5{-webkit-mask-image:url(img/headpiece/5.png);mask-image:url(img/headpiece/5.png)}
+.hp-title{flex:1;align-self:center;text-align:center;color:var(--ink);font-size:21px;letter-spacing:.08em}
+.synaxis .sub{text-align:center;font-size:17px;letter-spacing:.08em;line-height:1.2;margin-top:-2px}
+
+/* The three languages, in the app's proportions: English at 1.1 of the base size, Coptic and Arabic
+   at the base size, equal columns with 0.8 of the base size between them. Every column is justified,
+   as in the app; here by the browser alone. */
+.poly{--base:17px;display:grid;row-gap:14px;margin-top:20px}
+.poly .v{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:calc(var(--base)*.8);align-items:start}
+.poly p{text-align:justify}
+.poly .en{font-size:calc(var(--base)*1.1);line-height:1.4;-webkit-hyphens:auto;hyphens:auto}
+.poly .cop{font-size:var(--base);line-height:1.5}
+.poly .ar{font-size:var(--base);line-height:1.55}
+.poly .anti{color:var(--anti)}
+/* the app's ornament at the end of a section (SeparatorView), its two dots in rubric */
+.sep{width:170px;height:34px;margin:13.6px auto;opacity:.5;color:var(--ink)}
+
+/* ---------- screenshots, framed like the covers ---------- */
+.plates{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 40px;margin-top:40px}
+.plate img{width:100%;border-radius:8px;box-shadow:var(--lift)}
+.plates .plate img{aspect-ratio:4/5;object-fit:cover;object-position:top}
+.plate figcaption{font-size:17px;line-height:1.45;color:var(--muted);margin-top:18px}
+.plate h3{font-family:Cinzel,Libertine,serif;letter-spacing:.09em;color:var(--ink);font-size:19px;line-height:1.35;margin-bottom:3px}
+.stage{display:grid;grid-template-columns:1.132fr 1fr;gap:40px;margin-top:34px;align-items:start}   /* the two come out the same height */
+.stage h3{font-size:17px}
+
+/* ---------- foot of every page ---------- */
+.colophon{text-align:center;margin-top:100px;font-size:16px;color:var(--muted)}
+.colophon .wordmark{display:block;font-size:27px;color:var(--ink);margin:16px 0 8px}
+.colophon .stores{margin-top:30px}
+.colophon .links{margin-top:26px}
+.colophon .labs{margin-top:8px}
+
+/* ---------- contact and privacy pages ---------- */
+.top{text-align:center;padding-top:32px}
+.top a{display:inline-block;color:var(--ink);text-decoration:none}
+.top img{width:56px;height:56px;margin:0 auto 8px;mix-blend-mode:multiply}
+.top .wordmark{display:block;font-size:28px;line-height:1}
+.sec.first{margin-top:52px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;margin-top:46px;align-items:start}
+.contact h2{font-size:25px;line-height:1.3}
+.contact .why p{margin-top:12px}
+.contact .why ul{margin-top:10px}
+.contact .why li{position:relative;padding-left:1.15em;margin-top:9px}
+.contact .why li::before{content:"";position:absolute;left:.1em;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--rubric)}
+.contact label{display:block;font-variant-caps:all-small-caps;letter-spacing:.09em;color:var(--muted);margin-top:20px}
+.contact label:first-child{margin-top:0}
+.contact input,.contact textarea{
+  display:block;width:100%;font:inherit;color:var(--ink);background:transparent;
+  border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:5px 0 7px;
+  -webkit-appearance:none;appearance:none;
+}
+.contact textarea{border:1px solid var(--ink);padding:10px 12px;margin-top:8px;resize:vertical;min-height:7.5em}
+.contact input:focus,.contact textarea:focus{outline:none;border-color:var(--rubric);box-shadow:0 1px 0 var(--rubric)}
+.contact textarea:focus{box-shadow:0 0 0 1px var(--rubric)}
+.contact .btn{margin-top:26px}
+.prose{max-width:620px;margin:30px auto 0;text-align:center}
+.prose p+p{margin-top:16px}
+
+/* ---------- 600 to 899 px ---------- */
+@media (max-width:899px){
+  .wall{grid-template-columns:repeat(4,1fr)}
+  .beside{grid-template-columns:1fr;gap:44px}           /* stacked, the page first */
+  .beside figure{width:100%;max-width:430px;margin:0 auto}
+  .synaxis{padding-top:0}
+  .plates{grid-template-columns:repeat(2,1fr)}
+  .stage{grid-template-columns:1fr;gap:38px}
+  .contact{grid-template-columns:1fr;gap:40px;max-width:620px;margin-left:auto;margin-right:auto}
 }
 
-:root {
-  --bg: var(--color-base-100);
-  --bg-raised: var(--color-base-200);
-  --bg-panel: var(--color-base-200);
-  --ink: var(--color-base-content);
-  --ink-muted: color-mix(in oklab, var(--color-base-content) 76%, var(--color-base-100));
-  --ink-faint: color-mix(in oklab, var(--color-base-content) 64%, var(--color-base-100));
-  --gold-soft: color-mix(in oklab, var(--gold) 40%, transparent);
-  --gold-faint: color-mix(in oklab, var(--gold) 12%, transparent);
-  --serif: "Linux Libertine", "EB Garamond", Garamond, "Times New Roman", serif;
-  --radius: 18px;
+/* ---------- under 600 px ---------- */
+@media (max-width:599px){
+  body{font-size:18px}
+  .inner{padding:0 18px 84px}
+  .brand{padding:34px 0 28px}
+  .brand .wordmark{font-size:42px}
+  .brand .tagline{font-size:12.5px;letter-spacing:.16em}
+  .wall{grid-template-columns:repeat(3,1fr);gap:14px 12px}
+  .cover{border-radius:6px}
+  .lead{font-size:21px;margin-top:38px}
+  .stores{gap:12px;margin-top:30px}
+  .sec{margin-top:70px}
+  .sect{font-size:20px;letter-spacing:.08em}
+  .hp{--u:44px}
+  .hp-title{font-size:17px}
+  .synaxis .sub{font-size:15px}
+  .poly{row-gap:22px}
+  .poly .v{grid-template-columns:1fr;row-gap:5px}     /* one language under another, verse by verse */
+  .plates{grid-template-columns:1fr;gap:40px}
+  .plate figcaption{font-size:16.5px}
+  .colophon{margin-top:76px}
+  .contact h2{font-size:22px}
 }
-
-@font-face {
-  font-family: "Dihjauti";
-  src: url("fonts/Dihjauti-wordmark.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Linux Libertine";
-  src: url("fonts/LinLibertine_R.ttf") format("truetype");
-  font-display: swap;
-}
-
-/* Targeted reset — a universal padding reset would override daisyUI's
-   layered component styles (inputs, buttons, badges). */
-*, *::before, *::after { box-sizing: border-box; }
-body, h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
-ul, ol { padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.2rem;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-img { max-width: 100%; display: block; }
-
-/* Not `a` alone: this file is unlayered and daisyUI's CDN CSS is inside @layer,
-   so a bare `a { color }` beats `.btn-primary { color: … }` and paints button
-   labels the same colour as their own fill. Buttons keep daisyUI's pairing. */
-a:not(.btn) { color: var(--gold); text-decoration: none; }
-a:not(.btn):hover { color: var(--gold-hover); }
-.store-btn.btn-outline { color: var(--gold); }
-
-::selection { background: color-mix(in oklab, var(--color-primary) 45%, transparent); }
-
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-
-/* ---------- daisyUI component tuning ---------- */
-
-.btn { font-family: var(--serif); letter-spacing: 0.03em; }
-
-/* daisyUI's generic .btn:hover repaints an outline button's border with its new
-   fill — color-mix(base-200, #000 7%) — which on a dark ground means the border
-   simply vanishes on hover. Keep the border, tint the inside instead. */
-.btn-outline:hover {
-  --btn-bg: color-mix(in oklab, var(--btn-color, var(--color-base-content)) 12%, transparent);
-  --btn-border: var(--btn-color, var(--color-base-content));
-  --btn-inset: 0 0 0 0 oklch(0% 0 0/0);
-  --btn-shadow: 0 0 0 0 oklch(0% 0 0/0);
-}
-
-.cta-row .btn.btn-lg { padding-inline: 30px; font-size: 1.1rem; font-weight: 600; }
-
-.badge { font-family: var(--serif); letter-spacing: 0.12em; text-transform: uppercase; }
-
-/* ---------- Top store bar ---------- */
-
-.store-bar {
-  border-bottom: 1px solid var(--color-base-300);
-  background: var(--bg-raised);
-}
-
-.store-bar .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  padding-top: 12px;
-  padding-bottom: 12px;
-}
-
-.store-btn {
-  gap: 8px;
-  height: auto;
-  padding: 7px 18px;
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.store-btn svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
-
-/* The Web chip stays a highlight, but the honey accent rather than the primary
-   fill — primary is now dark enough that it outshouted the live store links. */
-.store-btn.web {
-  background: var(--color-accent);
-  border-color: color-mix(in oklab, var(--color-accent) 70%, var(--color-base-content));
-  color: var(--color-accent-content);
-}
-
-/* .btn-outline:hover tints a transparent fill, so the filled Web chip cannot
-   borrow it — it would sit inert next to three buttons that visibly react.
-   This moves it by roughly the same amount those do: ~25 sRGB points. */
-.store-btn.web:hover {
-  background: var(--accent-hover);
-  border-color: color-mix(in oklab, var(--accent-hover) 70%, var(--color-base-content));
-}
-
-/* ---------- Nav ---------- */
-
-.nav { padding: 22px 0; }
-
-.nav .wrap { display: flex; align-items: center; gap: 28px; }
-
-.brand { display: flex; align-items: center; gap: 14px; color: var(--ink); }
-.brand img { width: 44px; height: 44px; }
-.brand span {
-  font-family: "Dihjauti", var(--serif);
-  font-size: 1.5rem;
-  letter-spacing: 0.08em;
-}
-
-.nav-links { margin-left: auto; display: flex; gap: 26px; }
-.nav-links a {
-  color: var(--ink-muted);
-  font-size: 1.05rem;
-  letter-spacing: 0.05em;
-}
-.nav-links a:hover { color: var(--gold); }
-
-/* ---------- Ornament divider ---------- */
-
-.ornament {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  justify-content: center;
-  margin: 0 auto;
-  max-width: 420px;
-  color: var(--gold-soft);
-}
-.ornament::before,
-.ornament::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold-soft));
-}
-.ornament::after { background: linear-gradient(90deg, var(--gold-soft), transparent); }
-.ornament svg { width: 26px; height: 26px; flex: none; }
-
-/* ---------- Hero ---------- */
-
-.hero { padding: 72px 0 40px; overflow: hidden; }
-
-.hero .wrap {
-  display: grid;
-  grid-template-columns: 6fr 5fr;
-  gap: 56px;
-  align-items: center;
-}
-
-.hero h1 {
-  font-size: clamp(2.6rem, 5.4vw, 4rem);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: 0.01em;
-}
-
-.hero h1 em {
-  font-style: italic;
-  color: var(--gold);
-}
-
-.hero .lede {
-  margin-top: 22px;
-  font-size: 1.35rem;
-  color: var(--ink-muted);
-  max-width: 34em;
-}
-
-.hero .cta-row { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; }
-
-.hero-shot {
-  position: relative;
-  height: 600px;
-  border-radius: var(--radius);
-  border: 1px solid var(--color-base-300);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-}
-
-.hero-shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-}
-
-/* ---------- Sections ---------- */
-
-section { padding: 88px 0; }
-
-.kicker {
-  font-size: 0.85rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--gold);
-  font-family: var(--serif);
-  margin-bottom: 14px;
-}
-
-h2 {
-  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
-  font-weight: 500;
-  line-height: 1.18;
-  letter-spacing: 0.01em;
-}
-
-.section-intro {
-  max-width: 620px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.section-intro p { margin-top: 18px; color: var(--ink-muted); font-size: 1.25rem; }
-
-/* Alternating feature rows */
-
-.feature {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  align-items: center;
-}
-
-.feature + .feature { margin-top: 96px; }
-
-.feature.flip .feature-media { order: 2; }
-
-.feature-copy p { margin-top: 18px; color: var(--ink-muted); font-size: 1.22rem; }
-
-.feature-media { position: relative; }
-
-.shot {
-  border-radius: var(--radius);
-  border: 1px solid var(--color-base-300);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-  background: var(--bg-raised);
-}
-
-.shot img { width: 100%; }
-
-/* Cropped variants: fixed-height windows onto tall screenshots */
-.shot.crop { height: 460px; }
-.shot.crop img { height: 100%; object-fit: cover; }
-.shot.crop.from-top img { object-position: top; }
-.shot.crop.from-right img { object-position: right top; }
-.shot.crop.from-center img { object-position: center 22%; }
-
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
-
-.shot.compact { max-width: 440px; margin: 0 auto; }
-
-.caption {
-  margin-top: 12px;
-  font-size: 0.95rem;
-  color: var(--ink-faint);
-  font-style: italic;
-  text-align: center;
-}
-
-/* ---------- Manuscript band ---------- */
-
-.band {
-  background: var(--bg-raised);
-  border-top: 1px solid var(--color-base-300);
-  border-bottom: 1px solid var(--color-base-300);
-}
-
-.manuscript-pair {
-  margin-top: 56px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-  align-items: stretch;
-}
-
-.manuscript-pair .shot { height: 430px; }
-.manuscript-pair .shot img { height: 100%; width: 100%; object-fit: cover; object-position: center top; }
-
-/* ---------- Presenter band ---------- */
-
-.presenter-wide { margin-top: 56px; }
-.presenter-wide .shot { border-radius: 22px; }
-
-.presenter-detail {
-  margin-top: 72px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  align-items: center;
-}
-
-/* ---------- Languages ---------- */
-
-.lang-table-holder {
-  margin-top: 52px;
-  border: 1px solid var(--color-base-300);
-  border-radius: var(--radius);
-  overflow-x: auto;
-  background: var(--bg);
-}
-
-table.lang { width: 100%; min-width: 560px; }
-
-table.lang th, table.lang td {
-  text-align: left;
-  padding: 14px 22px;
-  border-bottom: 1px solid var(--color-base-200);
-  font-size: 1.1rem;
-}
-
-table.lang th {
-  font-variant: small-caps;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-  color: var(--gold);
-  border-bottom: 1px solid var(--gold-soft);
-}
-
-table.lang tr:last-child td { border-bottom: none; }
-
-table.lang td:first-child { white-space: nowrap; font-weight: 600; }
-table.lang td:last-child { color: var(--ink-muted); }
-
-.lang-note {
-  margin-top: 36px;
-  text-align: center;
-  color: var(--ink-muted);
-  font-size: 1.2rem;
-  max-width: 620px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* ---------- Closing CTA ---------- */
-
-.closing { text-align: center; }
-.closing .cta-row { margin-top: 34px; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
-
-/* ---------- Footer ---------- */
-
-footer {
-  border-top: 1px solid var(--color-base-300);
-  padding: 40px 0 30px;
-  font-size: 1rem;
-  color: var(--ink-muted);
-}
-
-.footer-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.footer-brand { display: flex; align-items: center; gap: 10px; }
-.footer-brand img { width: 26px; height: 26px; opacity: 0.85; }
-.footer-brand span { font-variant: small-caps; letter-spacing: 0.14em; }
-
-.footer-links { display: flex; gap: 22px; }
-.footer-links a { color: var(--ink-muted); }
-.footer-links a:hover { color: var(--gold); }
-
-.footer-labs {
-  margin-top: 26px;
-  text-align: center;
-  font-size: 0.72rem;
-  color: color-mix(in oklab, var(--color-base-content) 58%, var(--color-base-100));
-}
-.footer-labs a { color: color-mix(in oklab, var(--color-base-content) 64%, var(--color-base-100)); }
-.footer-labs a:hover { color: var(--ink-faint); }
-
-/* ---------- Contact page ---------- */
-
-.contact-page { padding: 72px 0 96px; }
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: 5fr 6fr;
-  gap: 64px;
-  align-items: start;
-}
-
-.contact-copy p { margin-top: 18px; color: var(--ink-muted); font-size: 1.22rem; }
-
-.contact-copy ul {
-  margin-top: 18px;
-  list-style: none;
-}
-.contact-copy li {
-  padding-left: 26px;
-  position: relative;
-  margin-top: 10px;
-  color: var(--ink-muted);
-}
-.contact-copy li::before {
-  content: "✦";
-  position: absolute;
-  left: 0;
-  color: var(--gold);
-  font-size: 0.8em;
-  top: 0.3em;
-}
-
-.contact-form {
-  background: var(--bg-raised);
-  border: 1px solid var(--color-base-300);
-  border-radius: var(--radius);
-  padding: 36px;
-}
-
-.contact-form label {
-  display: block;
-  font-variant: small-caps;
-  letter-spacing: 0.1em;
-  color: var(--gold);
-  margin-bottom: 8px;
-}
-
-.contact-form .input,
-.contact-form .textarea {
-  width: 100%;
-  height: auto;
-  font-family: var(--serif);
-  font-size: 1.1rem;
-  padding: 12px 14px;
-  margin-bottom: 24px;
-}
-
-.contact-form .btn { width: 100%; }
-
-/* ---------- Reveal animation ---------- */
-
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
-.reveal.in { opacity: 1; transform: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  html { scroll-behavior: auto; }
-}
-
-/* ---------- Responsive ---------- */
-
-@media (max-width: 900px) {
-  section { padding: 64px 0; }
-
-  .hero .wrap,
-  .feature,
-  .presenter-detail,
-  .manuscript-pair,
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .feature.flip .feature-media { order: 0; }
-
-  .feature + .feature { margin-top: 72px; }
-
-  .nav-links { display: none; }
-  .nav .wrap { justify-content: center; }
-
-  .shot.crop, .manuscript-pair .shot { height: 380px; }
-  .hero-shot { height: 460px; }
-}
-
-@media (max-width: 560px) {
-  body { font-size: 1.1rem; }
-  .duo { grid-template-columns: 1fr; }
-  .store-bar .wrap { gap: 7px; }
-  .store-btn { font-size: 0.85rem; }
-  .shot.crop, .manuscript-pair .shot { height: 320px; }
-}
-
-
